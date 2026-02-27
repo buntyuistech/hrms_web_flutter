@@ -1,0 +1,5 @@
+html, body {
+    overscroll-behavior: none; /* Disable touch scrolling */
+    touch-action: none;        /* Disable gestures like swiping */
+    overflow: hidden;          /* Prevent scrolling entirely */
+  }
