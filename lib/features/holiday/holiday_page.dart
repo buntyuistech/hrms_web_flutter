@@ -26,33 +26,35 @@ class _HolidayPageState extends State<HolidayPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        /// HEADER
-        ModuleHeader(
-          title: "Holiday Management",
-          buttonTitle: "Add Holiday",
-          onAdd: _addHoliday,
-          editMode: editMode,
-          onEditToggle: (val) {
-            setState(() => editMode = val);
-          },
-          extraWidget: IconButton(
-            icon: Icon(
-              calendarView ? Icons.table_chart : Icons.calendar_month,
-            ),
-            onPressed: () {
-              setState(() => calendarView = !calendarView);
+    return Scaffold(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          /// HEADER
+          ModuleHeader(
+            title: "Holiday Management",
+            buttonTitle: "Add Holiday",
+            onAdd: _addHoliday,
+            editMode: editMode,
+            onEditToggle: (val) {
+              setState(() => editMode = val);
             },
+            extraWidget: IconButton(
+              icon: Icon(
+                calendarView ? Icons.table_chart : Icons.calendar_month,
+              ),
+              onPressed: () {
+                setState(() => calendarView = !calendarView);
+              },
+            ),
           ),
-        ),
-        const SizedBox(height: 20),
+          const SizedBox(height: 20),
 
-        Expanded(
-          child: calendarView ? _buildCalendarView() : _buildTableView(),
-        ),
-      ],
+          Expanded(
+            child: calendarView ? _buildCalendarView() : _buildTableView(),
+          ),
+        ],
+      ),
     );
   }
 

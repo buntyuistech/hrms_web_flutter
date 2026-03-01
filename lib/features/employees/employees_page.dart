@@ -50,309 +50,315 @@ class _EmployeesPageState extends State<EmployeesPage> {
           e["id"].toLowerCase().contains(searchQuery.toLowerCase());
     }).toList();
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        /// HEADER
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final isMobile = constraints.maxWidth < 700;
+    return Scaffold(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          /// HEADER
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final isMobile = constraints.maxWidth < 700;
 
-            return isMobile
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Employee Management",
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                      const SizedBox(height: 16),
+              return isMobile
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Employee Management",
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
+                        const SizedBox(height: 16),
 
-                      PrimaryButton(
-                        title: "Add Employee",
-                        icon: Icons.add,
-                        isFullWidth: true,
-                        onPressed: _addEmployee,
-                      ),
+                        PrimaryButton(
+                          title: "Add Employee",
+                          icon: Icons.add,
+                          isFullWidth: true,
+                          onPressed: _addEmployee,
+                        ),
 
-                      const SizedBox(height: 12),
+                        const SizedBox(height: 12),
 
-                      Row(
-                        children: [
-                          const Text("Edit Mode"),
-                          const SizedBox(width: 10),
-                          Switch(
-                            value: editMode,
-                            onChanged: (val) {
-                              setState(() {
-                                editMode = val;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ],
-                  )
-                : Row(
-                    children: [
-                      Text(
-                        "Employee Management",
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                      const Spacer(),
-                      PrimaryButton(
-                        title: "Add Employee",
-                        icon: Icons.add,
-                        isFullWidth: false,
-                        onPressed: _addEmployee,
-                      ),
-                      const SizedBox(width: 20),
-                      Row(
-                        children: [
-                          const Text("Edit Mode"),
-                          const SizedBox(width: 8),
-                          Switch(
-                            value: editMode,
-                            onChanged: (val) {
-                              setState(() {
-                                editMode = val;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ],
-                  );
-          },
-        ),
-        const SizedBox(height: 20),
-
-        /// SEARCH
-        SizedBox(
-          width: 350,
-          child: TextField(
-            decoration: const InputDecoration(
-              hintText: "Search employee...",
-              prefixIcon: Icon(Icons.search),
-            ),
-            onChanged: (val) {
-              setState(() {
-                searchQuery = val;
-              });
-            },
-          ),
-        ),
-
-        const SizedBox(height: 20),
-
-        /// TABLE
-        Expanded(
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 20,
-                  color: Colors.black.withOpacity(0.04),
-                ),
-              ],
-            ),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minWidth: constraints.maxWidth),
-                    child: DataTable(
-                      columnSpacing: 40,
-                      headingRowColor: MaterialStateProperty.all(
-                        const Color(0xffF3F4F6),
-                      ),
-                      columns: const [
-                        DataColumn(label: Text("ID")),
-                        DataColumn(label: Text("Name")),
-                        DataColumn(label: Text("Department")),
-                        DataColumn(label: Text("Designation")),
-                        DataColumn(label: Text("Shift")),
-                        DataColumn(label: Text("Shift In")),
-                        DataColumn(label: Text("Shift Out")),
-                        DataColumn(label: Text("Annual")),
-                        DataColumn(label: Text("Sick")),
-                        DataColumn(label: Text("Casual")),
-                        DataColumn(label: Text("Status")),
-                        DataColumn(label: Text("Action")),
-                      ],
-                      rows: filtered.map((e) {
-                        return DataRow(
-                          cells: [
-                            DataCell(Text(e["id"])),
-
-                            DataCell(
-                              editMode
-                                  ? TextFormField(
-                                      initialValue: e["name"],
-                                      onChanged: (val) {
-                                        e["name"] = val;
-                                      },
-                                    )
-                                  : Text(e["name"]),
-                            ),
-
-                            DataCell(
-                              editMode
-                                  ? TextFormField(
-                                      initialValue: e["department"],
-                                      onChanged: (val) {
-                                        e["department"] = val;
-                                      },
-                                    )
-                                  : Text(e["department"]),
-                            ),
-
-                            DataCell(
-                              editMode
-                                  ? TextFormField(
-                                      initialValue: e["designation"],
-                                      onChanged: (val) {
-                                        e["designation"] = val;
-                                      },
-                                    )
-                                  : Text(e["designation"]),
-                            ),
-
-                            DataCell(
-                              editMode
-                                  ? TextFormField(
-                                      initialValue: e["shift"],
-                                      onChanged: (val) {
-                                        e["shift"] = val;
-                                      },
-                                    )
-                                  : Text(e["shift"]),
-                            ),
-
-                            DataCell(
-                              editMode
-                                  ? TextFormField(
-                                      initialValue: e["shiftIn"],
-                                      onChanged: (val) {
-                                        e["shiftIn"] = val;
-                                      },
-                                    )
-                                  : Text(e["shiftIn"]),
-                            ),
-
-                            DataCell(
-                              editMode
-                                  ? TextFormField(
-                                      initialValue: e["shiftOut"],
-                                      onChanged: (val) {
-                                        e["shiftOut"] = val;
-                                      },
-                                    )
-                                  : Text(e["shiftOut"]),
-                            ),
-
-                            DataCell(
-                              editMode
-                                  ? SizedBox(
-                                      width: 60,
-                                      child: TextFormField(
-                                        initialValue: e["annual"].toString(),
-                                        onChanged: (val) {
-                                          e["annual"] = int.tryParse(val) ?? 0;
-                                        },
-                                      ),
-                                    )
-                                  : Text(e["annual"].toString()),
-                            ),
-
-                            DataCell(
-                              editMode
-                                  ? SizedBox(
-                                      width: 60,
-                                      child: TextFormField(
-                                        initialValue: e["sick"].toString(),
-                                        onChanged: (val) {
-                                          e["sick"] = int.tryParse(val) ?? 0;
-                                        },
-                                      ),
-                                    )
-                                  : Text(e["sick"].toString()),
-                            ),
-
-                            DataCell(
-                              editMode
-                                  ? SizedBox(
-                                      width: 60,
-                                      child: TextFormField(
-                                        initialValue: e["casual"].toString(),
-                                        onChanged: (val) {
-                                          e["casual"] = int.tryParse(val) ?? 0;
-                                        },
-                                      ),
-                                    )
-                                  : Text(e["casual"].toString()),
-                            ),
-
-                            DataCell(
-                              editMode
-                                  ? DropdownButton<String>(
-                                      value: e["status"],
-                                      items: const [
-                                        DropdownMenuItem(
-                                          value: "Active",
-                                          child: Text("Active"),
-                                        ),
-                                        DropdownMenuItem(
-                                          value: "Inactive",
-                                          child: Text("Inactive"),
-                                        ),
-                                        DropdownMenuItem(
-                                          value: "Probation",
-                                          child: Text("Probation"),
-                                        ),
-                                        DropdownMenuItem(
-                                          value: "Terminated",
-                                          child: Text("Terminated"),
-                                        ),
-                                      ],
-                                      onChanged: (val) {
-                                        setState(() {
-                                          e["status"] = val!;
-                                        });
-                                      },
-                                    )
-                                  : _statusBadge(e["status"]),
-                            ),
-
-                            DataCell(
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.delete,
-                                  color: Colors.red,
-                                ),
-                                onPressed: () {
-                                  setState(() {
-                                    _employees.remove(e);
-                                  });
-                                },
-                              ),
+                        Row(
+                          children: [
+                            const Text("Edit Mode"),
+                            const SizedBox(width: 10),
+                            Switch(
+                              value: editMode,
+                              onChanged: (val) {
+                                setState(() {
+                                  editMode = val;
+                                });
+                              },
                             ),
                           ],
-                        );
-                      }).toList(),
-                    ),
-                  ),
-                );
+                        ),
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        Text(
+                          "Employee Management",
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
+                        const Spacer(),
+                        PrimaryButton(
+                          title: "Add Employee",
+                          icon: Icons.add,
+                          isFullWidth: false,
+                          onPressed: _addEmployee,
+                        ),
+                        const SizedBox(width: 20),
+                        Row(
+                          children: [
+                            const Text("Edit Mode"),
+                            const SizedBox(width: 8),
+                            Switch(
+                              value: editMode,
+                              onChanged: (val) {
+                                setState(() {
+                                  editMode = val;
+                                });
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
+                    );
+            },
+          ),
+          const SizedBox(height: 20),
+
+          /// SEARCH
+          SizedBox(
+            width: 350,
+            child: TextField(
+              decoration: const InputDecoration(
+                hintText: "Search employee...",
+                prefixIcon: Icon(Icons.search),
+              ),
+              onChanged: (val) {
+                setState(() {
+                  searchQuery = val;
+                });
               },
             ),
           ),
-        ),
-      ],
+
+          const SizedBox(height: 20),
+
+          /// TABLE
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    blurRadius: 20,
+                    color: Colors.black.withOpacity(0.04),
+                  ),
+                ],
+              ),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minWidth: constraints.maxWidth,
+                      ),
+                      child: DataTable(
+                        columnSpacing: 40,
+                        headingRowColor: MaterialStateProperty.all(
+                          const Color(0xffF3F4F6),
+                        ),
+                        columns: const [
+                          DataColumn(label: Text("ID")),
+                          DataColumn(label: Text("Name")),
+                          DataColumn(label: Text("Department")),
+                          DataColumn(label: Text("Designation")),
+                          DataColumn(label: Text("Shift")),
+                          DataColumn(label: Text("Shift In")),
+                          DataColumn(label: Text("Shift Out")),
+                          DataColumn(label: Text("Annual")),
+                          DataColumn(label: Text("Sick")),
+                          DataColumn(label: Text("Casual")),
+                          DataColumn(label: Text("Status")),
+                          DataColumn(label: Text("Action")),
+                        ],
+                        rows: filtered.map((e) {
+                          return DataRow(
+                            cells: [
+                              DataCell(Text(e["id"])),
+
+                              DataCell(
+                                editMode
+                                    ? TextFormField(
+                                        initialValue: e["name"],
+                                        onChanged: (val) {
+                                          e["name"] = val;
+                                        },
+                                      )
+                                    : Text(e["name"]),
+                              ),
+
+                              DataCell(
+                                editMode
+                                    ? TextFormField(
+                                        initialValue: e["department"],
+                                        onChanged: (val) {
+                                          e["department"] = val;
+                                        },
+                                      )
+                                    : Text(e["department"]),
+                              ),
+
+                              DataCell(
+                                editMode
+                                    ? TextFormField(
+                                        initialValue: e["designation"],
+                                        onChanged: (val) {
+                                          e["designation"] = val;
+                                        },
+                                      )
+                                    : Text(e["designation"]),
+                              ),
+
+                              DataCell(
+                                editMode
+                                    ? TextFormField(
+                                        initialValue: e["shift"],
+                                        onChanged: (val) {
+                                          e["shift"] = val;
+                                        },
+                                      )
+                                    : Text(e["shift"]),
+                              ),
+
+                              DataCell(
+                                editMode
+                                    ? TextFormField(
+                                        initialValue: e["shiftIn"],
+                                        onChanged: (val) {
+                                          e["shiftIn"] = val;
+                                        },
+                                      )
+                                    : Text(e["shiftIn"]),
+                              ),
+
+                              DataCell(
+                                editMode
+                                    ? TextFormField(
+                                        initialValue: e["shiftOut"],
+                                        onChanged: (val) {
+                                          e["shiftOut"] = val;
+                                        },
+                                      )
+                                    : Text(e["shiftOut"]),
+                              ),
+
+                              DataCell(
+                                editMode
+                                    ? SizedBox(
+                                        width: 60,
+                                        child: TextFormField(
+                                          initialValue: e["annual"].toString(),
+                                          onChanged: (val) {
+                                            e["annual"] =
+                                                int.tryParse(val) ?? 0;
+                                          },
+                                        ),
+                                      )
+                                    : Text(e["annual"].toString()),
+                              ),
+
+                              DataCell(
+                                editMode
+                                    ? SizedBox(
+                                        width: 60,
+                                        child: TextFormField(
+                                          initialValue: e["sick"].toString(),
+                                          onChanged: (val) {
+                                            e["sick"] = int.tryParse(val) ?? 0;
+                                          },
+                                        ),
+                                      )
+                                    : Text(e["sick"].toString()),
+                              ),
+
+                              DataCell(
+                                editMode
+                                    ? SizedBox(
+                                        width: 60,
+                                        child: TextFormField(
+                                          initialValue: e["casual"].toString(),
+                                          onChanged: (val) {
+                                            e["casual"] =
+                                                int.tryParse(val) ?? 0;
+                                          },
+                                        ),
+                                      )
+                                    : Text(e["casual"].toString()),
+                              ),
+
+                              DataCell(
+                                editMode
+                                    ? DropdownButton<String>(
+                                        value: e["status"],
+                                        items: const [
+                                          DropdownMenuItem(
+                                            value: "Active",
+                                            child: Text("Active"),
+                                          ),
+                                          DropdownMenuItem(
+                                            value: "Inactive",
+                                            child: Text("Inactive"),
+                                          ),
+                                          DropdownMenuItem(
+                                            value: "Probation",
+                                            child: Text("Probation"),
+                                          ),
+                                          DropdownMenuItem(
+                                            value: "Terminated",
+                                            child: Text("Terminated"),
+                                          ),
+                                        ],
+                                        onChanged: (val) {
+                                          setState(() {
+                                            e["status"] = val!;
+                                          });
+                                        },
+                                      )
+                                    : _statusBadge(e["status"]),
+                              ),
+
+                              DataCell(
+                                IconButton(
+                                  icon: const Icon(
+                                    Icons.delete,
+                                    color: Colors.red,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _employees.remove(e);
+                                    });
+                                  },
+                                ),
+                              ),
+                            ],
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

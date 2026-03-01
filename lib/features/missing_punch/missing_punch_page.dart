@@ -49,244 +49,246 @@ class _MissingPunchPageState extends State<MissingPunchPage> {
           e["id"].toLowerCase().contains(searchQuery.toLowerCase());
     }).toList();
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        /// HEADER
-        ModuleHeader(
-          title: "Missing Punch Management",
-          buttonTitle: "Add Record",
-          onAdd: _addPunch,
-          editMode: editMode,
-          onEditToggle: (val) {
-            setState(() => editMode = val);
-          },
-        ),
-        const SizedBox(height: 20),
-
-        Wrap(
-          spacing: 20,
-          runSpacing: 20,
-          children: [
-            SizedBox(
-              width: 250,
-              child: buildSummaryCard("Total Records", total, Colors.black),
-            ),
-            SizedBox(
-              width: 250,
-              child: buildSummaryCard("Pending", pending, Colors.blue),
-            ),
-            SizedBox(
-              width: 250,
-              child: buildSummaryCard("Approved", approved, Colors.green),
-            ),
-            SizedBox(
-              width: 250,
-              child: buildSummaryCard("Rejected", rejected, Colors.red),
-            ),
-            SizedBox(
-              width: 250,
-              child: buildSummaryCard("Sent Back", sentBack, Colors.orange),
-            ),
-          ],
-        ),
-
-        // Row(
-        //   children: [
-        //     buildSummaryCard("Total Records", total, Colors.black),
-        //     const SizedBox(width: 20),
-        //     buildSummaryCard("Pending", pending, Colors.blue),
-        //     const SizedBox(width: 20),
-        //     buildSummaryCard("Approved", approved, Colors.green),
-        //     const SizedBox(width: 20),
-        //     buildSummaryCard("Rejected", rejected, Colors.red),
-        //     const SizedBox(width: 20),
-        //     buildSummaryCard("Sent Back", sentBack, Colors.orange),
-        //   ],
-        // ),
-        const SizedBox(height: 20),
-
-        /// SEARCH
-        SizedBox(
-          width: 350,
-          child: TextField(
-            decoration: const InputDecoration(
-              hintText: "Search employee...",
-              prefixIcon: Icon(Icons.search),
-            ),
-            onChanged: (val) {
-              setState(() {
-                searchQuery = val;
-              });
+    return Scaffold(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          /// HEADER
+          ModuleHeader(
+            title: "Missing Punch Management",
+            buttonTitle: "Add Record",
+            onAdd: _addPunch,
+            editMode: editMode,
+            onEditToggle: (val) {
+              setState(() => editMode = val);
             },
           ),
-        ),
-
-        const SizedBox(height: 20),
-
-        /// TABLE
-        Expanded(
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 20,
-                  color: Colors.black.withOpacity(0.04),
-                ),
-              ],
-            ),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minWidth: constraints.maxWidth),
-                    child: DataTable(
-                      columnSpacing: 40,
-                      headingRowColor: MaterialStateProperty.all(
-                        const Color(0xffF3F4F6),
-                      ),
-                      columns: const [
-                        DataColumn(label: Text("Employee ID")),
-                        DataColumn(label: Text("Name")),
-                        DataColumn(label: Text("Date")),
-                        DataColumn(label: Text("Punch In")),
-                        DataColumn(label: Text("Punch Out")),
-                        DataColumn(label: Text("Reason")),
-                        DataColumn(label: Text("Status")),
-                        DataColumn(label: Text("Action")),
-                      ],
-                      rows: filtered.map((e) {
-                        return DataRow(
-                          cells: [
-                            DataCell(Text(e["id"])),
-                            DataCell(Text(e["name"])),
-
-                            /// DATE
-                            DataCell(
-                              editMode
-                                  ? SizedBox(
-                                      width: 120,
-                                      child: TextFormField(
-                                        initialValue: e["date"],
-                                        onChanged: (val) {
-                                          e["date"] = val;
-                                        },
-                                      ),
-                                    )
-                                  : Text(e["date"]),
-                            ),
-
-                            /// PUNCH IN
-                            DataCell(
-                              editMode
-                                  ? SizedBox(
-                                      width: 100,
-                                      child: TextFormField(
-                                        initialValue: e["in"],
-                                        onChanged: (val) {
-                                          e["in"] = val;
-                                        },
-                                      ),
-                                    )
-                                  : Text(e["in"]),
-                            ),
-
-                            /// PUNCH OUT
-                            DataCell(
-                              editMode
-                                  ? SizedBox(
-                                      width: 100,
-                                      child: TextFormField(
-                                        initialValue: e["out"],
-                                        onChanged: (val) {
-                                          e["out"] = val;
-                                        },
-                                      ),
-                                    )
-                                  : Text(e["out"]),
-                            ),
-
-                            /// REASON
-                            DataCell(
-                              editMode
-                                  ? SizedBox(
-                                      width: 200,
-                                      child: TextFormField(
-                                        initialValue: e["reason"],
-                                        onChanged: (val) {
-                                          e["reason"] = val;
-                                        },
-                                      ),
-                                    )
-                                  : Text(e["reason"]),
-                            ),
-
-                            /// STATUS
-                            DataCell(
-                              Row(
-                                children: [
-                                  buildStatusChip(e["status"]),
-                                  const SizedBox(width: 10),
-                                  PopupMenuButton<String>(
-                                    onSelected: (value) {
-                                      setState(() {
-                                        e["status"] = value;
-                                      });
-                                    },
-                                    itemBuilder: (context) => const [
-                                      PopupMenuItem(
-                                        value: "Approved",
-                                        child: Text("Approve"),
-                                      ),
-                                      PopupMenuItem(
-                                        value: "Rejected",
-                                        child: Text("Reject"),
-                                      ),
-                                      PopupMenuItem(
-                                        value: "Sent Back",
-                                        child: Text("Send Back"),
-                                      ),
-                                      PopupMenuItem(
-                                        value: "Pending",
-                                        child: Text("Reset to Pending"),
-                                      ),
-                                    ],
-                                    icon: const Icon(Icons.more_vert),
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                            /// DELETE
-                            DataCell(
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.delete,
-                                  color: Colors.red,
-                                ),
-                                onPressed: () {
-                                  setState(() {
-                                    _punchData.remove(e);
-                                  });
-                                },
-                              ),
-                            ),
-                          ],
-                        );
-                      }).toList(),
-                    ),
-                  ),
-                );
+          const SizedBox(height: 20),
+      
+          Wrap(
+            spacing: 20,
+            runSpacing: 20,
+            children: [
+              SizedBox(
+                width: 250,
+                child: buildSummaryCard("Total Records", total, Colors.black),
+              ),
+              SizedBox(
+                width: 250,
+                child: buildSummaryCard("Pending", pending, Colors.blue),
+              ),
+              SizedBox(
+                width: 250,
+                child: buildSummaryCard("Approved", approved, Colors.green),
+              ),
+              SizedBox(
+                width: 250,
+                child: buildSummaryCard("Rejected", rejected, Colors.red),
+              ),
+              SizedBox(
+                width: 250,
+                child: buildSummaryCard("Sent Back", sentBack, Colors.orange),
+              ),
+            ],
+          ),
+      
+          // Row(
+          //   children: [
+          //     buildSummaryCard("Total Records", total, Colors.black),
+          //     const SizedBox(width: 20),
+          //     buildSummaryCard("Pending", pending, Colors.blue),
+          //     const SizedBox(width: 20),
+          //     buildSummaryCard("Approved", approved, Colors.green),
+          //     const SizedBox(width: 20),
+          //     buildSummaryCard("Rejected", rejected, Colors.red),
+          //     const SizedBox(width: 20),
+          //     buildSummaryCard("Sent Back", sentBack, Colors.orange),
+          //   ],
+          // ),
+          const SizedBox(height: 20),
+      
+          /// SEARCH
+          SizedBox(
+            width: 350,
+            child: TextField(
+              decoration: const InputDecoration(
+                hintText: "Search employee...",
+                prefixIcon: Icon(Icons.search),
+              ),
+              onChanged: (val) {
+                setState(() {
+                  searchQuery = val;
+                });
               },
             ),
           ),
-        ),
-      ],
+      
+          const SizedBox(height: 20),
+      
+          /// TABLE
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    blurRadius: 20,
+                    color: Colors.black.withOpacity(0.04),
+                  ),
+                ],
+              ),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                      child: DataTable(
+                        columnSpacing: 40,
+                        headingRowColor: MaterialStateProperty.all(
+                          const Color(0xffF3F4F6),
+                        ),
+                        columns: const [
+                          DataColumn(label: Text("Employee ID")),
+                          DataColumn(label: Text("Name")),
+                          DataColumn(label: Text("Date")),
+                          DataColumn(label: Text("Punch In")),
+                          DataColumn(label: Text("Punch Out")),
+                          DataColumn(label: Text("Reason")),
+                          DataColumn(label: Text("Status")),
+                          DataColumn(label: Text("Action")),
+                        ],
+                        rows: filtered.map((e) {
+                          return DataRow(
+                            cells: [
+                              DataCell(Text(e["id"])),
+                              DataCell(Text(e["name"])),
+      
+                              /// DATE
+                              DataCell(
+                                editMode
+                                    ? SizedBox(
+                                        width: 120,
+                                        child: TextFormField(
+                                          initialValue: e["date"],
+                                          onChanged: (val) {
+                                            e["date"] = val;
+                                          },
+                                        ),
+                                      )
+                                    : Text(e["date"]),
+                              ),
+      
+                              /// PUNCH IN
+                              DataCell(
+                                editMode
+                                    ? SizedBox(
+                                        width: 100,
+                                        child: TextFormField(
+                                          initialValue: e["in"],
+                                          onChanged: (val) {
+                                            e["in"] = val;
+                                          },
+                                        ),
+                                      )
+                                    : Text(e["in"]),
+                              ),
+      
+                              /// PUNCH OUT
+                              DataCell(
+                                editMode
+                                    ? SizedBox(
+                                        width: 100,
+                                        child: TextFormField(
+                                          initialValue: e["out"],
+                                          onChanged: (val) {
+                                            e["out"] = val;
+                                          },
+                                        ),
+                                      )
+                                    : Text(e["out"]),
+                              ),
+      
+                              /// REASON
+                              DataCell(
+                                editMode
+                                    ? SizedBox(
+                                        width: 200,
+                                        child: TextFormField(
+                                          initialValue: e["reason"],
+                                          onChanged: (val) {
+                                            e["reason"] = val;
+                                          },
+                                        ),
+                                      )
+                                    : Text(e["reason"]),
+                              ),
+      
+                              /// STATUS
+                              DataCell(
+                                Row(
+                                  children: [
+                                    buildStatusChip(e["status"]),
+                                    const SizedBox(width: 10),
+                                    PopupMenuButton<String>(
+                                      onSelected: (value) {
+                                        setState(() {
+                                          e["status"] = value;
+                                        });
+                                      },
+                                      itemBuilder: (context) => const [
+                                        PopupMenuItem(
+                                          value: "Approved",
+                                          child: Text("Approve"),
+                                        ),
+                                        PopupMenuItem(
+                                          value: "Rejected",
+                                          child: Text("Reject"),
+                                        ),
+                                        PopupMenuItem(
+                                          value: "Sent Back",
+                                          child: Text("Send Back"),
+                                        ),
+                                        PopupMenuItem(
+                                          value: "Pending",
+                                          child: Text("Reset to Pending"),
+                                        ),
+                                      ],
+                                      icon: const Icon(Icons.more_vert),
+                                    ),
+                                  ],
+                                ),
+                              ),
+      
+                              /// DELETE
+                              DataCell(
+                                IconButton(
+                                  icon: const Icon(
+                                    Icons.delete,
+                                    color: Colors.red,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _punchData.remove(e);
+                                    });
+                                  },
+                                ),
+                              ),
+                            ],
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

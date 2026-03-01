@@ -11,86 +11,98 @@ class DashboardPage extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final isTablet = width < 1100;
 
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          /// ================= KPI SECTION =================
-          Wrap(
-            spacing: 20,
-            runSpacing: 20,
-            children: [
-              _kpiCard("Total Employees", "128", Icons.people, Colors.blue),
-              _kpiCard("Active Employees", "118", Icons.badge, Colors.green),
-              _kpiCard(
-                "On Probation",
-                "6",
-                Icons.hourglass_empty,
-                Colors.orange,
-              ),
-              _kpiCard("Present Today", "110", Icons.check_circle, Colors.teal),
-              _kpiCard("Absent Today", "8", Icons.cancel, Colors.red),
-              _kpiCard("Pending Leave", "12", Icons.event_busy, Colors.purple),
-              _kpiCard(
-                "Missing Punch",
-                "5",
-                Icons.punch_clock,
-                Colors.deepOrange,
-              ),
-              _kpiCard(
-                "Upcoming Holidays",
-                "3",
-                Icons.calendar_month,
-                Colors.indigo,
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 40),
-
-          /// ================= CHART SECTION =================
-          isTablet
-              ? Column(
-                  children: const [
-                    AttendanceChart(),
-                    SizedBox(height: 30),
-                    LeaveChart(),
-                  ],
-                )
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Expanded(child: AttendanceChart()),
-                    SizedBox(width: 30),
-                    Expanded(child: LeaveChart()),
-                  ],
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            /// ================= KPI SECTION =================
+            Wrap(
+              spacing: 20,
+              runSpacing: 20,
+              children: [
+                _kpiCard("Total Employees", "128", Icons.people, Colors.blue),
+                _kpiCard("Active Employees", "118", Icons.badge, Colors.green),
+                _kpiCard(
+                  "On Probation",
+                  "6",
+                  Icons.hourglass_empty,
+                  Colors.orange,
                 ),
-
-          const SizedBox(height: 40),
-
-          /// ================= ALERTS + HOLIDAYS =================
-          isTablet
-              ? Column(
-                  children: const [
-                    AlertsCard(),
-                    SizedBox(height: 20),
-                    HolidayCard(),
-                  ],
-                )
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Expanded(child: AlertsCard()),
-                    SizedBox(width: 30),
-                    Expanded(child: HolidayCard()),
-                  ],
+                _kpiCard(
+                  "Present Today",
+                  "110",
+                  Icons.check_circle,
+                  Colors.teal,
                 ),
+                _kpiCard("Absent Today", "8", Icons.cancel, Colors.red),
+                _kpiCard(
+                  "Pending Leave",
+                  "12",
+                  Icons.event_busy,
+                  Colors.purple,
+                ),
+                _kpiCard(
+                  "Missing Punch",
+                  "5",
+                  Icons.punch_clock,
+                  Colors.deepOrange,
+                ),
+                _kpiCard(
+                  "Upcoming Holidays",
+                  "3",
+                  Icons.calendar_month,
+                  Colors.indigo,
+                ),
+              ],
+            ),
 
-          const SizedBox(height: 40),
+            const SizedBox(height: 40),
 
-          /// ================= QUICK ACTIONS =================
-          const QuickActions(),
-        ],
+            /// ================= CHART SECTION =================
+            isTablet
+                ? Column(
+                    children: const [
+                      AttendanceChart(),
+                      SizedBox(height: 30),
+                      LeaveChart(),
+                    ],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      Expanded(child: AttendanceChart()),
+                      SizedBox(width: 30),
+                      Expanded(child: LeaveChart()),
+                    ],
+                  ),
+
+            const SizedBox(height: 40),
+
+            /// ================= ALERTS + HOLIDAYS =================
+            isTablet
+                ? Column(
+                    children: const [
+                      AlertsCard(),
+                      SizedBox(height: 20),
+                      HolidayCard(),
+                    ],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      Expanded(child: AlertsCard()),
+                      SizedBox(width: 30),
+                      Expanded(child: HolidayCard()),
+                    ],
+                  ),
+
+            const SizedBox(height: 40),
+
+            /// ================= QUICK ACTIONS =================
+            const QuickActions(),
+          ],
+        ),
       ),
     );
   }

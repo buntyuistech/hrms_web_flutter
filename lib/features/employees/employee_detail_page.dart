@@ -21,40 +21,42 @@ class _EmployeeDetailPageState extends State<EmployeeDetailPage>
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "Employee: ${widget.employeeId}",
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
-        const SizedBox(height: 20),
+    return Scaffold(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Employee: ${widget.employeeId}",
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 20),
 
-        TabBar(
-          controller: _tabController,
-          labelColor: Theme.of(context).primaryColor,
-          tabs: const [
-            Tab(text: "Overview"),
-            Tab(text: "Attendance"),
-            Tab(text: "Leave"),
-            Tab(text: "Payroll"),
-          ],
-        ),
-
-        const SizedBox(height: 20),
-
-        Expanded(
-          child: TabBarView(
+          TabBar(
             controller: _tabController,
-            children: const [
-              _OverviewTab(),
-              _AttendanceTab(),
-              _LeaveTab(),
-              _PayrollTab(),
+            labelColor: Theme.of(context).primaryColor,
+            tabs: const [
+              Tab(text: "Overview"),
+              Tab(text: "Attendance"),
+              Tab(text: "Leave"),
+              Tab(text: "Payroll"),
             ],
           ),
-        ),
-      ],
+
+          const SizedBox(height: 20),
+
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: const [
+                _OverviewTab(),
+                _AttendanceTab(),
+                _LeaveTab(),
+                _PayrollTab(),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
